@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator Client</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Лабораторна робота 2</p>
+        <h1>Клієнт до API генератора паролів</h1>
+        <p class="subtitle">Інтерфейс демонструє роботу всіх ендпоінтів сервера та виконує запити без перезавантаження сторінки.</p>
+      </div>
+      <div class="server-card" aria-live="polite">
+        <span>Сервер</span>
+        <strong id="serverStatus">Очікує перевірки</strong>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <form class="panel form-panel" id="passwordForm" novalidate>
+        <div class="panel-heading">
+          <span>GET /api/password</span>
+          <h2>Генерація пароля</h2>
+        </div>
+
+        <label class="field">
+          <span>Довжина пароля</span>
+          <input id="length" name="length" type="number" min="1" max="128" value="16" required>
+          <small>Від 1 до 128 символів</small>
+        </label>
+
+        <fieldset>
+          <legend>Набори символів</legend>
+          <label><input name="lowercase" type="checkbox" checked> Малі літери</label>
+          <label><input name="uppercase" type="checkbox" checked> Великі літери</label>
+          <label><input name="digits" type="checkbox" checked> Цифри</label>
+          <label><input name="specials" type="checkbox" checked> Спецсимволи</label>
+        </fieldset>
+
+        <p class="form-error" id="formError" aria-live="polite"></p>
+
+        <div class="button-row">
+          <button type="submit">Згенерувати через GET</button>
+          <button type="button" class="secondary" id="postButton">Згенерувати через POST</button>
+        </div>
+      </form>
+
+      <section class="panel result-panel">
+        <div class="panel-heading">
+          <span>Результат</span>
+          <h2>Відповідь сервера</h2>
+        </div>
+        <output id="passwordOutput" class="password-output">Пароль з'явиться тут</output>
+        <dl class="meta-list">
+          <div>
+            <dt>Метод</dt>
+            <dd id="lastMethod">-</dd>
+          </div>
+          <div>
+            <dt>Довжина</dt>
+            <dd id="lastLength">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel endpoint-panel">
+        <div class="panel-heading">
+          <span>GET /api/health</span>
+          <h2>Перевірка стану</h2>
+        </div>
+        <button type="button" class="secondary" id="healthButton">Перевірити сервер</button>
+        <pre id="healthOutput">{}</pre>
+      </section>
+
+      <section class="panel endpoint-panel">
+        <div class="panel-heading">
+          <span>GET /api/options</span>
+          <h2>Налаштування API</h2>
+        </div>
+        <button type="button" class="secondary" id="optionsButton">Завантажити опції</button>
+        <pre id="optionsOutput">{}</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
